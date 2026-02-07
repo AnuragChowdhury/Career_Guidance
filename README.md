@@ -1,17 +1,79 @@
-# AI Enabled Career Guidance - (Stranger Things Edition)
+# Stranger Things Career Coach 🔮
 
-## Project Overview
-An AI-powered career guidance platform designed for Christ University students.
-Theme: **Stranger Things** (Parallel Realities, Upside Down, Retro-Futurism).
+A multiverse-inspired career guidance system with AI-powered analysis, built with Flask and React.
 
-### Core Features
-- **Parallel Realities**: Fork your career path into multiple timelines (e.g., "Developer" vs "Manager").
-- **Reality Collisions**: Compare and merge different career paths.
-- **Temporal Reversion**: Rollback to previous career states.
-- **AI Coach**: Powered by Groq/LLM to provide personalized guidance.
+## 🌟 Features
 
-### Tech Stack
-- **Frontend**: React (Vite) + Tailwind CSS (Stylized for Stranger Things).
-- **Backend**: Python (FastAPI).
-- **Database**: MySQL (Clever Cloud).
-- **AI**: Groq API.
+- **Parallel Realities**: Create and manage multiple career paths
+- **Reality Forking**: Branch your career paths to explore alternatives
+- **AI Analysis**: Get AI-powered career guidance using Groq's Llama 3.3
+- **Reality Comparison**: Compare different career paths side-by-side
+- **Stranger Things Theme**: Immersive 1980s UI with dramatic effects
+
+## 🚀 Quick Start
+
+### Backend Setup
+```bash
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Run the Flask server
+python app.py
+```
+
+### Frontend Setup
+```bash
+# Install Node dependencies
+npm install
+
+# Run the development server
+npm run dev
+```
+
+### Access the Application
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+
+## 🔑 Environment Variables
+
+Create a `.env` file with:
+```
+GROQ_API_KEY=your_groq_api_key_here
+JWT_SECRET=your_secret_key_here
+```
+
+## 📁 Project Structure
+
+```
+├── app.py              # Flask backend
+├── db_manager.py       # Database utilities
+├── src/
+│   ├── App.jsx         # Main React component
+│   ├── App.css         # Stranger Things styling
+│   └── main.jsx        # React entry point
+├── public/
+│   └── hawkins-bg.jpg  # Background image
+└── requirements.txt    # Python dependencies
+```
+
+## 🎨 UI Features
+
+- **Stranger Things Background**: Authentic Hawkins road scene
+- **AI Analysis Panel**: Dedicated section for AI insights
+- **Reality Cards**: Visual career path management
+- **Comparison View**: Side-by-side path analysis
+
+## 🛠️ Technologies
+
+- **Backend**: Flask, SQLAlchemy, Flask-JWT-Extended
+- **Frontend**: React, Vite
+- **AI**: Groq API (Llama 3.3)
+- **Database**: SQLite (local) / MySQL (production)
+
+## 📝 License
+
+MIT License
+
+## 👤 Author
+
+Anurag Chowdhury

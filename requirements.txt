@@ -1,0 +1,24 @@
+# Core Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.0.5
+Flask-JWT-Extended==4.5.2
+
+# Database
+PyMySQL==1.1.0
+SQLAlchemy==2.0.21
+
+# AI Integration
+groq==0.4.2
+
+# Security & Utilities
+werkzeug==2.3.7
+cryptography==41.0.3
+python-dotenv==1.0.0
+
+# Production Deployment
+gunicorn==21.2.0
+
+# Optional: Performance & Monitoring
+python-dateutil==2.8.2
+requests==2.31.0

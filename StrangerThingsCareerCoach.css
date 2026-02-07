@@ -1,0 +1,877 @@
+/* ============================================
+   STRANGER THINGS CAREER COACH - STYLESHEET
+   Inspired by the Upside Down aesthetic
+   ============================================ */
+
+:root {
+  --color-primary: #ff006e;      /* Vibrant pink/red */
+  --color-secondary: #00f5ff;    /* Cyan */
+  --color-accent: #ffbe0b;       /* Electric yellow */
+  --color-dark: #0a0e27;         /* Deep space black */
+  --color-darker: #05070f;       /* Upside Down darkness */
+  --color-text: #e0e0e0;         /* Light gray */
+  --color-success: #39ff14;      /* Neon green */
+  --color-warning: #ff6b35;      /* Neon orange */
+  
+  --font-display: 'Courier New', monospace;
+  --font-body: 'Courier New', monospace;
+  
+  --shadow-glow: 0 0 20px rgba(255, 0, 110, 0.6);
+  --shadow-cyan: 0 0 20px rgba(0, 245, 255, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-darker);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   AUTH SCREEN
+   ============================================ */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-darker) 0%, #1a1a3e 50%, var(--color-darker) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 0, 110, 0.03) 0px,
+    rgba(255, 0, 110, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.auth-card {
+  background: linear-gradient(135deg, #1a1a3e 0%, #2a2a4e 100%);
+  border: 2px solid var(--color-primary);
+  border-radius: 0;
+  padding: 60px 40px;
+  max-width: 450px;
+  width: 90%;
+  position: relative;
+  z-index: 2;
+  box-shadow: 
+    var(--shadow-glow),
+    inset 0 0 20px rgba(255, 0, 110, 0.1);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.auth-header h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--color-secondary);
+  text-shadow: 
+    2px 0 var(--color-primary),
+    -2px 0 var(--color-accent);
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 
+      2px 0 var(--color-primary),
+      -2px 0 var(--color-accent);
+  }
+  50% {
+    text-shadow: 
+      -2px 0 var(--color-primary),
+      2px 0 var(--color-accent);
+  }
+  100% {
+    text-shadow: 
+      2px 0 var(--color-primary),
+      -2px 0 var(--color-accent);
+  }
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.auth-card input {
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  padding: 12px 15px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+  background: rgba(0, 30, 50, 0.9);
+}
+
+.auth-btn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border: none;
+  color: var(--color-darker);
+  padding: 14px 20px;
+  font-weight: 900;
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.auth-btn:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+.auth-btn:active {
+  transform: scale(0.98);
+}
+
+.toggle-auth {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary);
+  padding: 10px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+}
+
+.toggle-auth:hover {
+  background: rgba(0, 245, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+.st-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-darker);
+  position: relative;
+}
+
+.background-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 245, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.st-header {
+  background: linear-gradient(90deg, #0a0e27 0%, #1a1a3e 50%, #0a0e27 100%);
+  border-bottom: 2px solid var(--color-primary);
+  padding: 20px 0;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo .glitch-text {
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 15px;
+  border: 1px solid var(--color-secondary);
+  background: rgba(0, 245, 255, 0.1);
+  border-radius: 0;
+}
+
+.user-badge button {
+  background: var(--color-primary);
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.user-badge button:hover {
+  background: var(--color-accent);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.st-nav {
+  display: flex;
+  gap: 0;
+  background: rgba(10, 14, 39, 0.8);
+  border-bottom: 1px solid var(--color-secondary);
+  padding: 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.nav-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  padding: 15px 20px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  transition: all 0.3s ease;
+  font-weight: bold;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.nav-btn:last-child {
+  border-right: none;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 0, 110, 0.2);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 15px rgba(255, 0, 110, 0.3);
+}
+
+.nav-btn.active {
+  background: rgba(0, 245, 255, 0.2);
+  color: var(--color-secondary);
+  box-shadow: inset 0 0 15px rgba(0, 245, 255, 0.3);
+  border-bottom: 3px solid var(--color-secondary);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.st-main {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   DASHBOARD VIEW
+   ============================================ */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.realities-section h2,
+.detail-header h2,
+.create-reality h2,
+.compare-view h2 {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  color: var(--color-secondary);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+
+.realities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.reality-card {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2e 100%);
+  border: 2px solid var(--color-secondary);
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.reality-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.reality-card:hover::before {
+  left: 100%;
+}
+
+.reality-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-5px);
+  box-shadow: 
+    var(--shadow-glow),
+    0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.reality-card.selected {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, #2a1a3e 0%, #1f0f2e 100%);
+  box-shadow: var(--shadow-glow);
+}
+
+.reality-fork-indicator {
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+  height: 20px;
+}
+
+.reality-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--color-text);
+}
+
+.reality-time {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  margin-bottom: 15px;
+}
+
+.reality-stats {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--color-accent);
+}
+
+/* ============================================
+   REALITY DETAIL
+   ============================================ */
+
+.reality-detail {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2e 100%);
+  border: 2px solid var(--color-primary);
+  padding: 30px;
+  box-shadow: var(--shadow-glow);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  background: rgba(255, 0, 110, 0.2);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: 8px 15px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+.action-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-darker);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+.action-btn.analyze {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.action-btn.analyze:hover {
+  background: var(--color-secondary);
+  color: var(--color-darker);
+  box-shadow: var(--shadow-cyan);
+}
+
+.action-btn.fork {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.action-btn.fork:hover {
+  background: var(--color-accent);
+  color: var(--color-darker);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-form input,
+.edit-form textarea {
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  padding: 12px 15px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  min-height: 60px;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border: none;
+  color: var(--color-darker);
+  padding: 12px 20px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.save-btn:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+.detail-content {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: rgba(0, 245, 255, 0.05);
+  border: 1px solid var(--color-secondary);
+  padding: 20px;
+  border-radius: 0;
+}
+
+.info-card h4 {
+  color: var(--color-secondary);
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.info-card p {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   CREATE REALITY VIEW
+   ============================================ */
+
+.create-reality {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2e 100%);
+  border: 2px solid var(--color-primary);
+  padding: 40px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-glow);
+}
+
+.reality-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reality-form input,
+.reality-form textarea {
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  padding: 15px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  min-height: 50px;
+}
+
+.reality-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.reality-form input:focus,
+.reality-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+  background: rgba(0, 30, 50, 0.9);
+}
+
+.create-btn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border: none;
+  color: var(--color-darker);
+  padding: 15px 30px;
+  font-weight: 900;
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+.create-btn:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ============================================
+   COMPARE VIEW
+   ============================================ */
+
+.compare-view {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0f0f2e 100%);
+  border: 2px solid var(--color-secondary);
+  padding: 40px;
+  box-shadow: var(--shadow-cyan);
+}
+
+.compare-controls {
+  display: flex;
+  gap: 15px;
+  margin: 30px 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.compare-controls select {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(0, 20, 40, 0.8);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-text);
+  padding: 12px 15px;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.compare-controls select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+}
+
+.compare-btn {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+  border: none;
+  color: var(--color-darker);
+  padding: 12px 25px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 1px;
+}
+
+.compare-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-cyan);
+}
+
+.comparison-result {
+  margin-top: 40px;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vs-header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(0, 245, 255, 0.05);
+  border: 1px solid var(--color-secondary);
+}
+
+.vs-header h3 {
+  color: var(--color-secondary);
+  flex: 1;
+  text-align: center;
+}
+
+.vs-header span {
+  color: var(--color-primary);
+  font-weight: bold;
+  margin: 0 20px;
+  font-size: 1.2rem;
+}
+
+.divergences {
+  display: grid;
+  gap: 20px;
+}
+
+.divergence-card {
+  background: rgba(255, 0, 110, 0.05);
+  border: 1px solid var(--color-primary);
+  padding: 25px;
+}
+
+.divergence-card h4 {
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.skill-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.skill-sets > div {
+  background: rgba(0, 20, 40, 0.5);
+  padding: 15px;
+  border: 1px solid var(--color-secondary);
+}
+
+.skill-sets strong {
+  display: block;
+  color: var(--color-secondary);
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.skill-sets ul {
+  list-style: none;
+}
+
+.skill-sets li {
+  color: var(--color-text);
+  padding: 5px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+.skill-sets li:last-child {
+  border-bottom: none;
+}
+
+.common li {
+  color: var(--color-success);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .st-nav {
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    flex: 0 1 33.33%;
+    font-size: 0.85rem;
+    padding: 12px 10px;
+  }
+
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .realities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-controls {
+    flex-direction: column;
+  }
+
+  .compare-controls select {
+    width: 100%;
+  }
+
+  .vs-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .vs-header span {
+    margin: 0;
+  }
+}
+
+/* ============================================
+   LOADING & ANIMATION STATES
+   ============================================ */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--color-secondary), var(--color-primary));
+}
